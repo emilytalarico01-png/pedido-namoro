@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quer namorar comigo?</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .caixa {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #sim {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #nao {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    #mensagem {
+      display: none;
+      font-size: 20px;
+      color: #ff4d6d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caixa">
+    <h1>Oi 💖</h1>
+    <p>Você aceita namorar comigo?</p>
+
+    <button id="sim" onclick="aceitou()">Sim 💕</button>
+    <button id="nao" onmouseover="fugir()">Não 😅</button>
+
+    <div id="mensagem">Agora é oficial! 💍💖</div>
+  </div>
+
+  <script>
+    function fugir() {
+      const botao = document.getElementById("nao");
+      const largura = window.innerWidth - 100;
+      const altura = window.innerHeight - 100;
+
+      botao.style.left = Math.random() * largura + "px";
+      botao.style.top = Math.random() * altura + "px";
+    }
+
+    function aceitou() {
+      document.querySelector(".caixa").innerHTML = `
+        <h1>💖🎉</h1>
+        <p>Você me fez a pessoa mais feliz do mundo!</p>
+        <p>Te amo ❤️</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
+``
